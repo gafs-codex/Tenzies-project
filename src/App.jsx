@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState,useRef, useEffect } from 'react'
 import Die from './components/Die'
 import './style.css'
 import ReactConfetti from 'react-confetti'
@@ -20,9 +20,17 @@ function generateAllNewDice() {
 
 function App() {
   const [dice, setDice] = useState(() => generateAllNewDice())
+  // const buttonRef = useRef(null)
+
 
   const gameWon = dice.every(die => die.isHeld) &&
     dice.every(die => die.value === dice[0].value);
+
+  //  useEffect(() => {
+  //       if (gameWon) {
+  //           buttonRef.current.focus()
+  //       }
+  //   }, [gameWon])
 
   dice.every(die => die.isHeld) &&
     dice.every(die => die.value === dice[0].value) ? console.log("Game won") : null;
@@ -62,7 +70,7 @@ function App() {
     <main>
       {gameWon && <ReactConfetti />}
       <div aria-live='polite' className='sr-only'>
-        {gameWon &&<p>Congratulations! You won! Press "New Game" to start again.</p>}
+        {gameWon && <p>Congratulations! You won! Press "New Game" to start again.</p>}
       </div>
       <h1 className="title">Tenzies</h1>
       <p className="instructions">Roll until all dice are the same. Click each die to freeze it at its current value between rolls.</p>
